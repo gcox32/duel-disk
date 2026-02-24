@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Duel Disk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Russo+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="duel-arena">
+
+    <!-- Settings bar at the top -->
+    <div class="top-bar">
+      <div class="top-bar-inner">
+        <div class="setting-group">
+          <span class="setting-label">STARTING LP</span>
+          <div class="lp-options">
+            <button class="lp-option" data-lp="2000">2000</button>
+            <button class="lp-option" data-lp="4000">4000</button>
+            <button class="lp-option active" data-lp="8000">8000</button>
+          </div>
+        </div>
+        <button class="new-duel-btn" id="new-duel-btn">NEW DUEL</button>
+      </div>
+    </div>
+
+    <!-- Two panels side by side -->
+    <div class="players-container">
+
+      <div class="player-panel" id="player1-panel">
+        <div class="panel-inner">
+          <div class="player-label" id="p1-label" contenteditable="true" spellcheck="false">PLAYER 1</div>
+          <div class="lp-display-wrap">
+            <div class="lp-display">
+              <span class="lp-value" id="p1-value">8000</span>
+            </div>
+          </div>
+          <div class="controls">
+            <button class="adj-btn damage" data-player="0" data-delta="-1000">-1000</button>
+            <button class="adj-btn heal"   data-player="0" data-delta="1000">+1000</button>
+            <button class="adj-btn damage" data-player="0" data-delta="-500">-500</button>
+            <button class="adj-btn heal"   data-player="0" data-delta="500">+500</button>
+            <button class="adj-btn damage" data-player="0" data-delta="-100">-100</button>
+            <button class="adj-btn heal"   data-player="0" data-delta="100">+100</button>
+            <button class="adj-btn custom span2" data-player="0">±</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-divider"></div>
+
+      <div class="player-panel" id="player2-panel">
+        <div class="panel-inner">
+          <div class="player-label" id="p2-label" contenteditable="true" spellcheck="false">PLAYER 2</div>
+          <div class="lp-display-wrap">
+            <div class="lp-display">
+              <span class="lp-value" id="p2-value">8000</span>
+            </div>
+          </div>
+          <div class="controls">
+            <button class="adj-btn damage" data-player="1" data-delta="-1000">-1000</button>
+            <button class="adj-btn heal"   data-player="1" data-delta="1000">+1000</button>
+            <button class="adj-btn damage" data-player="1" data-delta="-500">-500</button>
+            <button class="adj-btn heal"   data-player="1" data-delta="500">+500</button>
+            <button class="adj-btn damage" data-player="1" data-delta="-100">-100</button>
+            <button class="adj-btn heal"   data-player="1" data-delta="100">+100</button>
+            <button class="adj-btn custom span2" data-player="1">±</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Custom amount modal -->
+  <div class="modal-overlay hidden" id="custom-modal">
+    <div class="modal">
+      <div class="modal-title">ADJUST LIFE POINTS</div>
+      <div class="modal-display-wrap">
+        <div class="modal-display">
+          <span class="modal-preview" id="modal-preview">-----</span>
+        </div>
+      </div>
+      <div class="numpad">
+        <button class="num-btn" data-val="7">7</button>
+        <button class="num-btn" data-val="8">8</button>
+        <button class="num-btn" data-val="9">9</button>
+        <button class="num-btn" data-val="4">4</button>
+        <button class="num-btn" data-val="5">5</button>
+        <button class="num-btn" data-val="6">6</button>
+        <button class="num-btn" data-val="1">1</button>
+        <button class="num-btn" data-val="2">2</button>
+        <button class="num-btn" data-val="3">3</button>
+        <button class="num-btn clear-btn" data-val="clear">CLR</button>
+        <button class="num-btn" data-val="0">0</button>
+        <button class="num-btn back-btn" data-val="back">⌫</button>
+      </div>
+      <div class="modal-actions">
+        <button class="modal-btn damage-btn" id="apply-damage">DAMAGE</button>
+        <button class="modal-btn heal-btn" id="apply-heal">HEAL</button>
+        <button class="modal-btn cancel-btn" id="modal-cancel">CANCEL</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Avatar selection modal -->
+  <div class="avatar-overlay hidden" id="avatar-modal">
+    <div class="avatar-modal">
+
+      <div class="avatar-modal-header">
+        <span class="avatar-modal-title">SELECT YOUR DUELIST</span>
+      </div>
+
+      <div class="avatar-columns">
+
+        <!-- Player 1 -->
+        <div class="avatar-column">
+          <div class="avatar-col-label" id="avatar-p1-label">PLAYER 1</div>
+          <div class="avatar-grid">
+            <button class="avatar-card" data-player="0" data-id="yamiyugi" data-name="YAMI YUGI">
+              <div class="avatar-img-wrap"><img src="public/images/yamiyugi.png" alt="Yami Yugi"></div>
+              <span class="avatar-name">YAMI YUGI</span>
+            </button>
+            <button class="avatar-card" data-player="0" data-id="kaiba" data-name="KAIBA">
+              <div class="avatar-img-wrap"><img src="public/images/kaiba.png" alt="Kaiba"></div>
+              <span class="avatar-name">KAIBA</span>
+            </button>
+            <button class="avatar-card" data-player="0" data-id="joey" data-name="JOEY">
+              <div class="avatar-img-wrap"><img src="public/images/joey.png" alt="Joey"></div>
+              <span class="avatar-name">JOEY</span>
+            </button>
+            <button class="avatar-card" data-player="0" data-id="mako" data-name="MAKO">
+              <div class="avatar-img-wrap"><img src="public/images/mako.png" alt="Mako"></div>
+              <span class="avatar-name">MAKO</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="avatar-col-divider"></div>
+
+        <!-- Player 2 -->
+        <div class="avatar-column">
+          <div class="avatar-col-label" id="avatar-p2-label">PLAYER 2</div>
+          <div class="avatar-grid">
+            <button class="avatar-card" data-player="1" data-id="yamiyugi" data-name="YAMI YUGI">
+              <div class="avatar-img-wrap"><img src="public/images/yamiyugi.png" alt="Yami Yugi"></div>
+              <span class="avatar-name">YAMI YUGI</span>
+            </button>
+            <button class="avatar-card" data-player="1" data-id="kaiba" data-name="KAIBA">
+              <div class="avatar-img-wrap"><img src="public/images/kaiba.png" alt="Kaiba"></div>
+              <span class="avatar-name">KAIBA</span>
+            </button>
+            <button class="avatar-card" data-player="1" data-id="joey" data-name="JOEY">
+              <div class="avatar-img-wrap"><img src="public/images/joey.png" alt="Joey"></div>
+              <span class="avatar-name">JOEY</span>
+            </button>
+            <button class="avatar-card" data-player="1" data-id="mako" data-name="MAKO">
+              <div class="avatar-img-wrap"><img src="public/images/mako.png" alt="Mako"></div>
+              <span class="avatar-name">MAKO</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="avatar-modal-footer">
+        <button class="avatar-cancel-btn" id="avatar-cancel-btn">CANCEL</button>
+        <button class="avatar-start-btn" id="avatar-start-btn" disabled>START DUEL</button>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
